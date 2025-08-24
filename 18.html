@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Projet JavaScript</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container py-4">
+  <h1 class="text-center mb-4">Projet JavaScript</h1>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h2 class="h5">Manipulation de chaînes</h2>
+      <input type="text" id="chaine" class="form-control mb-2" placeholder="Écris une chaîne">
+      <div class="d-grid gap-2">
+        <button class="btn btn-primary" onclick="inverser()">Inverser</button>
+        <button class="btn btn-primary" onclick="compter()">Compter</button>
+        <button class="btn btn-primary" onclick="majuscule()">Mettre en majuscule</button>
+      </div>
+      <p class="mt-2 fw-bold" id="resultatChaine"></p>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h2 class="h5">Tableaux</h2>
+      <input type="text" id="tableau" class="form-control mb-2" placeholder="Ex: 5,2,9,1,7">
+      <div class="d-grid gap-2">
+        <button class="btn btn-success" onclick="maxi()">Maximum</button>
+        <button class="btn btn-success" onclick="mini()">Minimum</button>
+        <button class="btn btn-success" onclick="somme()">Somme</button>
+        <button class="btn btn-success" onclick="pairs()">Nombres pairs</button>
+      </div>
+      <p class="mt-2 fw-bold" id="resultatTableau"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <h2 class="h5">Mathématiques</h2>
+      <input type="number" id="nombre" class="form-control mb-2" placeholder="Écris un nombre">
+      <div class="d-grid gap-2">
+        <button class="btn btn-warning" onclick="factorielle()">Factorielle</button>
+        <button class="btn btn-warning" onclick="premier()">Premier ?</button>
+        <button class="btn btn-warning" onclick="fibo()">Fibonacci</button>
+      </div>
+      <p class="mt-2 fw-bold" id="resultatMath"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+function inverser() {
+  let txt = document.getElementById("chaine").value;
+  let resultat = "";
+  for (let i = txt.length - 1; i >= 0; i--) {
+    resultat += txt[i];
+  }
+  document.getElementById("resultatChaine").innerText = resultat;
+}
+function compter() {
+  let txt = document.getElementById("chaine").value;
+  document.getElementById("resultatChaine").innerText = txt.length;
+}
+function majuscule() {
+  let txt = document.getElementById("chaine").value;
+  let mots = txt.split(" ");
+  let resultat = "";
+  for (let i = 0; i < mots.length; i++) {
+    let mot = mots[i];
+    if (mot.length > 0) {
+      mot = mot[0].toUpperCase() + mot.substring(1);
+    }
+    resultat += mot + " ";
+  }
+  document.getElementById("resultatChaine").innerText = resultat.trim();
+}
+function maxi() {
+  let tab = document.getElementById("tableau").value.split(",").map(Number);
+  let max = tab[0];
+  for (let i = 1; i < tab.length; i++) {
+    if (tab[i] > max) {
+      max = tab[i];
+    }
+  }
+  document.getElementById("resultatTableau").innerText = "Max = " + max;
+}
+function mini() {
+  let tab = document.getElementById("tableau").value.split(",").map(Number);
+  let min = tab[0];
+  for (let i = 1; i < tab.length; i++) {
+    if (tab[i] < min) {
+      min = tab[i];
+    }
+  }
+  document.getElementById("resultatTableau").innerText = "Min = " + min;
+}
+function somme() {
+  let tab = document.getElementById("tableau").value.split(",").map(Number);
+  let total = 0;
+  for (let i = 0; i < tab.length; i++) {
+    total += tab[i];
+  }
+  document.getElementById("resultatTableau").innerText = "Somme = " + total;
+}
+function pairs() {
+  let tab = document.getElementById("tableau").value.split(",").map(Number);
+  let res = [];
+  for (let i = 0; i < tab.length; i++) {
+    if (tab[i] % 2 === 0) {
+      res.push(tab[i]);
+    }
+  }
+  document.getElementById("resultatTableau").innerText = "Pairs = " + res.join(", ");
+}
+function factorielle() {
+  let n = parseInt(document.getElementById("nombre").value);
+  let res = 1;
+  for (let i = 1; i <= n; i++) {
+    res *= i;
+  }
+  document.getElementById("resultatMath").innerText = res;
+}
+function premier() {
+  let n = parseInt(document.getElementById("nombre").value);
+  let estPremier = true;
+  if (n <= 1) estPremier = false;
+  for (let i = 2; i < n; i++) {
+    if (n % i === 0) {
+      estPremier = false;
+      break;
+    }
+  }
+  document.getElementById("resultatMath").innerText = estPremier ? "Oui" : "Non";
+}
+function fibo() {
+  let n = parseInt(document.getElementById("nombre").value);
+  let suite = [0, 1];
+  for (let i = 2; i < n; i++) {
+    suite.push(suite[i - 1] + suite[i - 2]);
+  }
+  document.getElementById("resultatMath").innerText = suite.slice(0, n).join(", ");
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
